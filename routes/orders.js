@@ -72,6 +72,18 @@ router.post('/orders', function (req, res) {
   }
 
   var totals = pricing.computeTotals(items, rawCoupon);
+  for (var lineIndex = 0; lineIndex < items.length; lineIndex++) {
+    var financialLine = totals.lines[lineIndex];
+    items[lineIndex].financials = {
+      hsn: financialLine.hsn,
+      gstRate: financialLine.gstPercent,
+      gross: financialLine.gross,
+      discount: financialLine.discount,
+      taxable: financialLine.taxable,
+      tax: financialLine.tax,
+      net: financialLine.net
+    };
+  }
   var paymentMode = (body.paymentMode || 'cash').toLowerCase();
   var customerName = (body.customer || '').trim() || 'Walk-in';
   var customerId = body.customerId ? Number(body.customerId) : null;
