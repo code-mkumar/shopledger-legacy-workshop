@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+  <title id="title">ShopLedger application architecture</title>
+  <desc id="desc">Architecture diagram showing the browser UI, Express server, four route modules, nine library modules, configuration, JSON data store, and the order placement path.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="hotArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+    <style>
+      text{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;fill:#0f172a}
+      .title{font-size:30px;font-weight:750}.subtitle{font-size:14px;fill:#475569}
+      .section{font-size:13px;font-weight:750;letter-spacing:1.5px;fill:#64748b}
+      .node{fill:#fff;stroke:#94a3b8;stroke-width:1.5;rx:12}
+      .ui{fill:#eff6ff;stroke:#60a5fa}.server{fill:#f8fafc;stroke:#64748b}
+      .route{fill:#f5f3ff;stroke:#8b5cf6}.lib{fill:#f0fdf4;stroke:#4ade80}
+      .storage{fill:#fff7ed;stroke:#fb923c}.config{fill:#fdf2f8;stroke:#f472b6}
+      .label{font-size:16px;font-weight:700}.small{font-size:12px;fill:#475569}
+      .edge{fill:none;stroke:#64748b;stroke-width:1.8;marker-end:url(#arrow)}
+      .hot{fill:none;stroke:#ea580c;stroke-width:3;marker-end:url(#hotArrow)}
+      .edgeLabel{font-size:11px;fill:#475569}.hotLabel{font-size:12px;font-weight:700;fill:#c2410c}
+      .legend{font-size:12px;fill:#334155}
+    </style>
+  </defs>
+  <rect width="1600" height="1120" fill="#f8fafc"/>
+  <text x="56" y="58" class="title">ShopLedger architecture</text>
+  <text x="56" y="84" class="subtitle">Express app · browser POS and reporting UI · JSON file persistence</text>
+
+  <text x="56" y="135" class="section">BROWSER UI</text>
+  <rect x="56" y="154" width="290" height="118" class="node ui"/>
+  <text x="78" y="187" class="label">public/index.html</text>
+  <text x="78" y="211" class="small">Screens: POS · Orders · Khata · GST/stock audit</text>
+  <text x="78" y="235" class="small">public/js/app.js · public/css/style.css</text>
+
+  <text x="408" y="135" class="section">APPLICATION SERVER</text>
+  <rect x="408" y="154" width="290" height="118" class="node server"/>
+  <text x="430" y="187" class="label">server.js · Express</text>
+  <text x="430" y="211" class="small">Serves public/ and mounts /api routers</text>
+  <text x="430" y="235" class="small">Also serves /orders/:id/invoice</text>
+
+  <text x="760" y="135" class="section">ROUTES</text>
+  <rect x="760" y="154" width="310" height="78" class="node route"/>
+  <text x="782" y="184" class="label">routes/products.js</text>
+  <text x="782" y="207" class="small">Products · active coupons</text>
+  <rect x="760" y="250" width="310" height="92" class="node route" style="stroke:#ea580c;stroke-width:2.5"/>
+  <text x="782" y="281" class="label">routes/orders.js</text>
+  <text x="782" y="304" class="small">Create/list/get/cancel orders</text>
+  <text x="782" y="325" class="hotLabel">ORDER PLACEMENT PATH</text>
+  <rect x="760" y="360" width="310" height="78" class="node route"/>
+  <text x="782" y="390" class="label">routes/customers.js</text>
+  <text x="782" y="413" class="small">Customer listing · settlements</text>
+  <rect x="760" y="456" width="310" height="92" class="node route"/>
+  <text x="782" y="486" class="label">routes/reports.js</text>
+  <text x="782" y="509" class="small">Dashboard · GST reconciliation</text>
+  <text x="782" y="530" class="small">Pricing preview · admin export</text>
+
+  <text x="1134" y="135" class="section">LIBRARY MODULES</text>
+  <rect x="1134" y="154" width="390" height="78" class="node lib" style="stroke:#ea580c;stroke-width:2.5"/>
+  <text x="1156" y="184" class="label">lib/inventory.js</text>
+  <text x="1156" y="207" class="small">Product lookup · sellable stock check · stock update</text>
+  <rect x="1134" y="250" width="390" height="78" class="node lib" style="stroke:#ea580c;stroke-width:2.5"/>
+  <text x="1156" y="280" class="label">lib/pricing.js</text>
+  <text x="1156" y="303" class="small">Subtotal · discount · per-item tax totals</text>
+  <rect x="1134" y="346" width="390" height="78" class="node lib" style="stroke:#ea580c;stroke-width:2.5"/>
+  <text x="1156" y="376" class="label">lib/coupons.js</text>
+  <text x="1156" y="399" class="small">Coupon normalization · validation · discount</text>
+  <rect x="1134" y="442" width="390" height="78" class="node lib" style="stroke:#ea580c;stroke-width:2.5"/>
+  <text x="1156" y="472" class="label">lib/orders.js</text>
+  <text x="1156" y="495" class="small">Order record creation · lookup · cancellation · listing</text>
+  <rect x="1134" y="538" width="390" height="78" class="node lib"/>
+  <text x="1156" y="568" class="label">lib/tax.js</text>
+  <text x="1156" y="591" class="small">HSN GST rates · CGST/SGST split</text>
+  <rect x="1134" y="634" width="390" height="78" class="node lib"/>
+  <text x="1156" y="664" class="label">lib/ledger.js</text>
+  <text x="1156" y="687" class="small">Customer balances · Khata charge/reversal · settlement</text>
+  <rect x="1134" y="730" width="390" height="78" class="node lib"/>
+  <text x="1156" y="760" class="label">lib/reports.js</text>
+  <text x="1156" y="783" class="small">Dashboard summary · GST reconciliation</text>
+  <rect x="1134" y="826" width="390" height="78" class="node lib"/>
+  <text x="1156" y="856" class="label">lib/invoice.js</text>
+  <text x="1156" y="879" class="small">Invoice figures · printable HTML invoice</text>
+  <rect x="1134" y="922" width="390" height="78" class="node lib"/>
+  <text x="1156" y="952" class="label">lib/dates.js</text>
+  <text x="1156" y="975" class="small">Today · date normalization · fiscal year</text>
+
+  <text x="408" y="634" class="section">CONFIGURATION &amp; DATA</text>
+  <rect x="408" y="654" width="290" height="116" class="node config"/>
+  <text x="430" y="688" class="label">config.js</text>
+  <text x="430" y="712" class="small">Port · shop details · GST slabs</text>
+  <text x="430" y="736" class="small">Inventory defaults · coupon definitions</text>
+  <rect x="408" y="812" width="290" height="116" class="node storage"/>
+  <text x="430" y="846" class="label">lib/store.js</text>
+  <text x="430" y="870" class="small">Reads and writes the JSON data file</text>
+  <rect x="408" y="970" width="290" height="100" class="node storage"/>
+  <text x="430" y="1004" class="label">data/db.json</text>
+  <text x="430" y="1028" class="small">Products · customers · orders · settlements · audit</text>
+
+  <!-- General application and data flow -->
+  <path d="M346 213 H408" class="edge"/>
+  <text x="350" y="202" class="edgeLabel">HTTP</text>
+  <path d="M698 184 H760" class="edge"/>
+  <path d="M698 203 H730 V296 H760" class="hot"/>
+  <path d="M698 222 H740 V399 H760" class="edge"/>
+  <path d="M698 243 H750 V502 H760" class="edge"/>
+
+  <!-- Router to library calls -->
+  <path d="M1070 296 H1100 V193 H1134" class="hot"/>
+  <path d="M1070 296 H1108 V289 H1134" class="hot"/>
+  <path d="M1070 296 H1116 V385 H1134" class="hot"/>
+  <path d="M1070 296 H1124 V481 H1134" class="hot"/>
+  <path d="M1070 296 H1092 V673 H1134" class="hot"/>
+  <path d="M1070 193 H1098 V577 H1134" class="edge"/>
+  <path d="M1070 193 H1088 V385 H1134" class="edge"/>
+  <path d="M1070 399 H1100 V673 H1134" class="edge"/>
+  <path d="M1070 502 H1108 V769 H1134" class="edge"/>
+  <path d="M1070 502 H1116 V865 H1134" class="edge"/>
+
+  <!-- Internal library calls -->
+  <path d="M1329 328 V346" class="hot"/>
+  <path d="M1329 424 V442" class="hot"/>
+  <path d="M1329 520 V538" class="hot"/>
+  <path d="M1329 616 V634" class="hot"/>
+  <path d="M1329 808 V826" class="edge"/>
+  <path d="M1280 442 H1110 V865 H1134" class="edge"/>
+  <path d="M1329 904 V922" class="edge"/>
+
+  <!-- Configuration dependencies and file-backed persistence -->
+  <path d="M698 712 H716 V289 H1134" class="edge"/>
+  <path d="M698 728 H724 V385 H1134" class="edge"/>
+  <path d="M698 748 H732 V577 H1134" class="edge"/>
+  <path d="M698 870 H740 V296 H760" class="hot"/>
+  <path d="M698 870 H748 V193 H760" class="edge"/>
+  <path d="M698 870 H756 V399 H760" class="edge"/>
+  <path d="M553 928 V970" class="edge"/>
+
+  <!-- Legend -->
+  <path d="M760 1017 H810" class="hot"/><text x="822" y="1021" class="legend">Order placement flow</text>
+  <path d="M760 1048 H810" class="edge"/><text x="822" y="1052" class="legend">Other direct module calls / data access</text>
+</svg>
