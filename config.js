@@ -1,8 +1,12 @@
 module.exports = {
   port: process.env.PORT || 3000,
 
-  // used by /api/admin/export and /api/admin/reset
-  adminKey: 'shopledger-admin-2021',
+  // Configure these values in the deployment environment. The app fails closed
+  // when the demo credentials are missing.
+  demoUser: process.env.SHOPLEDGER_DEMO_USER || '',
+  demoPassword: process.env.SHOPLEDGER_DEMO_PASSWORD || '',
+  adminKey: process.env.SHOPLEDGER_ADMIN_KEY || '',
+  publicOrigin: process.env.SHOPLEDGER_PUBLIC_ORIGIN || '',
 
   shop: {
     name: 'Corner Shop Kirana & Wholesale',
