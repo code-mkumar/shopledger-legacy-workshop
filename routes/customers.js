@@ -5,11 +5,15 @@ var ledger = require('../lib/ledger');
 var router = express.Router();
 
 router.get('/customers', function (req, res) {
-  var db = store.read();
-  res.json({
-    customers: ledger.listCustomers(db),
-    settlements: (db.settlements || []).slice(0, 25)
-  });
+  try {
+    var db = store.read();
+    return res.json({
+      customers: ledger.listCustomers(db),
+      settlements: (db.settlements || []).slice(0, 25)
+    });
+  } catch (error) {
+    return res.status(500).json({ error: 'Customer data is unavailable' });
+  }
 });
 
 router.post('/customers/:id/settle', function (req, res) {
